@@ -1,5 +1,8 @@
 # Cell Ecosim — M0 骨架 + M1 Life 内核 Implementation Plan
 
+> **状态（2026-12-13）：已实施并收口。** 下面的 `- [ ]` 保留为原始执行计划，
+> 不代表未完成；验收见 `docs/m5-checklist.md`。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 交付一个能真正玩起来的细胞自动机桌面应用：C++ 原生引擎（`ecosim.dll`，纯 C ABI）+ C# Avalonia 前端，M1 结束时 Conway 生命游戏完整可用（画、跑、缩放、图案库、RLE 导入导出、性能可测）。

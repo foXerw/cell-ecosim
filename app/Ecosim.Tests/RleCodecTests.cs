@@ -117,6 +117,20 @@ public class RleCodecTests
 
 public class PatternLibraryTests
 {
+    // Hand-counted from the standard forms, not pasted from a run: a wrong
+    // file should fail here before any UI happens to draw it.
+    private static readonly Dictionary<string, int> ExpectedPopulations = new()
+    {
+        ["block"] = 4,
+        ["beehive"] = 6,
+        ["blinker"] = 3,
+        ["glider"] = 5,
+        ["r_pentomino"] = 5,
+        ["lwss"] = 9,
+        ["pulsar"] = 48,
+        ["gosper_gun"] = 36,
+    };
+
     [Fact]
     public void Library_ships_the_verified_patterns()
     {
@@ -126,6 +140,9 @@ public class PatternLibraryTests
         Assert.Contains("glider", ids);
         Assert.Contains("r_pentomino", ids);
         Assert.Contains("beehive", ids);
+        Assert.Contains("lwss", ids);
+        Assert.Contains("pulsar", ids);
+        Assert.Contains("gosper_gun", ids);
     }
 
     [Fact]
@@ -140,9 +157,46 @@ public class PatternLibraryTests
     }
 
     [Fact]
+    public void Known_patterns_keep_their_canonical_population()
+    {
+        foreach (var (id, count) in ExpectedPopulations)
+        {
+            var pattern = PatternLibrary.Find(id);
+            Assert.NotNull(pattern);
+            Assert.Equal(count, RleCodec.Decode(pattern!.Rle).Cells.Count);
+        }
+    }
+
+    [Fact]
+    public void Embedded_fallback_matches_the_verified_patterns()
+    {
+        // The app falls back to this table when it cannot see data/patterns.
+        // Tests normally read the external files, so without this check a typo
+        // in the fallback RLE would only surface on a machine without the repo.
+        var embeddedIds = PatternLibrary.Embedded.Select(p => p.Id).OrderBy(id => id).ToArray();
+        Assert.Equal(ExpectedPopulations.Keys.OrderBy(id => id).ToArray(), embeddedIds);
+
+        foreach (var embedded in PatternLibrary.Embedded)
+        {
+            var decoded = RleCodec.Decode(embedded.Rle);
+            Assert.Equal(ExpectedPopulations[embedded.Id], decoded.Cells.Count);
+
+            // In-repo, Find returns the external file that the native behaviour
+            // tests validated; compare cell-for-cell so the fallback cannot
+            // drift into a different (but same-sized) shape.
+            var external = PatternLibrary.Find(embedded.Id);
+            Assert.NotNull(external);
+            var verified = RleCodec.Decode(external!.Rle);
+            Assert.Equal(verified.Cells.OrderBy(c => c).ToArray(),
+                         decoded.Cells.OrderBy(c => c).ToArray());
+        }
+    }
+
+    [Fact]
     public void Find_is_case_insensitive_and_unknown_returns_null()
     {
         Assert.NotNull(PatternLibrary.Find("GLIDER"));
-        Assert.Null(PatternLibrary.Find("gosper_gun"));
+        Assert.NotNull(PatternLibrary.Find("GOSPER_GUN"));
+        Assert.Null(PatternLibrary.Find("definitely_not_a_pattern"));
     }
 }

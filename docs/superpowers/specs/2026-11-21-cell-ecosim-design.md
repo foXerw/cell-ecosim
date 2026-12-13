@@ -1,6 +1,9 @@
 # Cell Ecosim 设计文档
 
-日期：2026-11-21 ｜ 仓库：https://github.com/foXerw/cell-ecosim ｜ 状态：待批准
+日期：2026-11-21 ｜ 仓库：https://github.com/foXerw/cell-ecosim ｜ 状态：已批准并实施，2026-12-13 结项
+
+> 结项记录：M0–M5 已收口。设计里两处未落地的提案（全矢量逐格填充、生态预设参数）
+> 明确不做；完整验收与决定见 `docs/m5-checklist.md`。
 
 ## 1. 意图与动机
 

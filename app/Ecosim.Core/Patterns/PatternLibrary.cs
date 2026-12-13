@@ -11,13 +11,20 @@ public sealed record Pattern(string Id, string Name, string Rle);
 /// </summary>
 public static class PatternLibrary
 {
-    private static readonly Pattern[] Embedded =
+    // Internal so the test assembly can prove the fallback strings decode and
+    // match the verified files; tests normally exercise the external files.
+    internal static readonly Pattern[] Embedded =
     {
         new("block", "方块（静物）", "x = 2, y = 2, rule = B3/S23\n2o$2o!\n"),
         new("beehive", "蜂巢（静物）", "x = 4, y = 3, rule = B3/S23\nb2o$o2bo$b2o!\n"),
         new("blinker", "闪光灯（周期 2）", "x = 3, y = 1, rule = B3/S23\n3o!\n"),
         new("glider", "滑翔机", "x = 3, y = 3, rule = B3/S23\nbob$2bo$3o!\n"),
         new("r_pentomino", "R-五联骨（玛土撒拉）", "x = 3, y = 3, rule = B3/S23\nb2o$2o$bo!\n"),
+        new("lwss", "轻型飞船", "x = 5, y = 4, rule = B3/S23\nbo2bo$o4b$o3bo$4o!\n"),
+        new("pulsar", "脉冲星（周期 3）",
+            "x = 13, y = 13, rule = B3/S23\n2b3o3b3o2b2$o4bobo4bo$o4bobo4bo$o4bobo4bo$2b3o3b3o2b2$2b3o3b3o2b$o4bobo4bo$o4bobo4bo$o4bobo4bo2$2b3o3b3o!\n"),
+        new("gosper_gun", "高斯帕滑翔机枪",
+            "x = 36, y = 9, rule = B3/S23\n24bo11b$22bobo11b$12b2o6b2o12b2o$11bo3bo4b2o12b2o$2o8bo5bo3b2o14b$2o8bo3bob2o4bobo11b$10bo5bo7bo11b$11bo3bo20b$12b2o!\n"),
     };
 
     // Declared before All on purpose: static initialisers run top to bottom,

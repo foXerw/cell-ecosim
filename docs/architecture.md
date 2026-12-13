@@ -54,8 +54,15 @@ SoA 四平面：`species(u8) / resource(u8) / energy(u16) / age(u16)`，双缓�
 ## 渲染
 
 `ecosim_render_frame` 把每格写成调用方缓冲里的一个 BGRA32 像素（调色盘按 species 取色）。
-Avalonia 侧位图是**一格一像素**，缩放平移靠 `RenderTransform` 的矩阵，
-所以一帧的代价 = 一次原生渲染 + 零次托管拷贝。
+Avalonia 侧位图是**一格一像素**，缩放平移靠 `Viewport.DestinationRect` 摆位
+（`Canvas.Left/Top + Width/Height + Stretch=Fill`），所以一帧的代价 = 一次原生渲染 + 零次托管拷贝。
+
+网格线是**独立的 C# 矢量层**（`GridOverlay`），在缩放 ≥6× 时用 `DrawingContext` 画在
+Image 之上。它不写进位图：位图的 1 像素在放大后会变成整格宽，线会失真；矢量层与
+`ScreenToCell` 共用同一个 `Viewport`，所以线正好落在格子边界上，笔刷也不会和线错位。
+每次重绘只遍历屏内可见的边界（`GridLines` 有测试钉住"线数不随世界尺寸增长"）。
+规则按 `RenderScaling` 对齐到设备像素中心、笔宽取 `1 / scaling`，所以 125%/150%
+下仍是一设备像素；所有线在同一个 opacity 层里画，交点不会被混合两次。
 
 ### 显示节奏与模拟节奏必须解耦
 
@@ -96,8 +103,9 @@ Avalonia 侧位图是**一格一像素**，缩放平移靠 `RenderTransform` 的
 
 - RLE 严格 Golly 单状态语义（`b/o/$/!`，`#` 注释），多物种将来走 `.cew`（附录 A.6）。
 - `data/patterns/*.rle` 是唯一事实来源；**收进来的条件是行为测试通过**
-  （静物不动、振荡器回到原状、飞船平移、玛土撒拉稳定）。从记忆里抄的
-  Gosper 枪 / 脉冲星 / LWSS 没通过，已移除，等一个可校验的来源（见 m1-checklist）。
+  （静物不动、振荡器回到原状、飞船平移、枪按周期发射、玛土撒拉稳定）。
+  目前 8 个；Gosper 枪 / 脉冲星 / LWSS 的 RLE 带出处注释，验收记录见
+  `docs/m5-checklist.md`。
 - `ecosim_from_rle_at` 支持偏移放置；超出网格裁剪并给出中文警告（不是错误）。
 
 ## 生态管线为什么不是"直接分带"
@@ -175,5 +183,7 @@ body：params + 三个平面（species/energy/resource，各自 RLE 或 raw，�
 |---|---|---|
 | CMake generator | `MSYS Makefiles`（自动探测） | 本机无 mingw32-make / ninja，pacman 镜像不可达 |
 | native 测试/CLI 链接方式 | 静态链接引擎对象 | 导入库链接在本工具链上无诊断地失败 |
-| 图案库内容 | 5 个已验证图案 | 行为测试是唯一准入标准 |
-| 快照/回放、热力叠加、事件流 | M3 | 见设计附录 A.1/A.3 的 ABI 演进计划 |
+| 图案库内容 | 8 个已验证图案 | 行为测试是唯一准入标准 |
+| 快照/回放、热力叠加、事件流 | 已交付（M3） | 见设计附录 A.1/A.3 的 ABI 演进计划 |
+| 全矢量逐格填充 | 明确不做（结项） | 位图填充 + 矢量网格线已满足高倍率可读性；重写热力色映射会制造第二套真相 |
+| 生态预设参数 | 明确不做（结项） | M2 出口已由默认参数 + 多种子长程测试覆盖；预设是演示便利项 |

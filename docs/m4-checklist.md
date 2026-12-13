@@ -14,7 +14,7 @@
 | 滑块停靠 | live 时 `ScrubValue == 0`、回放时 == Index；`MaximumIndex` 增长会通知 | ✅ `TimelineTests` 三条新测试 |
 | 回放中刷新 | 每帧 `Refresh` 不把用户踢回 live，也不挪滑块 | ✅ `Refreshing_while_reviewing_keeps_the_reviewed_frame` |
 | Ctrl+K 钉帧 | 钉住当前帧进环 + 通知行反馈；钉住的帧可被时间轴取回 | ✅ `Capture_pins_a_frame_anytime`（模型层） |
-| 占位文本 | 规则输入框 `Watermark` → `PlaceholderText` | ✅ `MainWindow.axaml:159-160` |
+| 占位文本 | 规则输入框 `Watermark` → `PlaceholderText` | ✅ `MainWindow.axaml` 的 `BirthText` / `SurviveText` |
 | 并发安全 | `ReleaseHandle` 持 `_gate`；守卫测试在去掉锁后**必红** | ✅ 见下 |
 | 启动不崩 | 首帧直方图为 null 不再 NRE（绑定绕过 CLR setter） | ✅ 启动 + 截图 |
 | 测试规模 | 原生 102 例 / 托管 143 例全绿 | ✅ |

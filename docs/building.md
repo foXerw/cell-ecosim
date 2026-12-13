@@ -5,7 +5,7 @@
 | 组件 | 版本 / 说明 |
 |---|---|
 | OS | Windows 11 (22621)，Git Bash |
-| C++ | MinGW `g++` 16.1（`C:\msys64\ucrt64`），**没有 MSVC、没有 clang** |
+| C++ | MinGW `g++` 16.x（当前 16.2.0，`C:\msys64\ucrt64`），**没有 MSVC、没有 clang** |
 | 构建 | CMake 4.4 + `make`（`C:\msys64\usr\bin\make.exe`） |
 | .NET | SDK 8.0.303 与 10.0.203；应用目标框架 `net8.0` |
 | Avalonia | 12.1.6（NuGet；本机 NuGet 源被重定向到 nuget.azure.cn 镜像） |
@@ -76,3 +76,6 @@ ldd build/native/ecosim.dll | grep -E "winpthread|libstdc|libgcc"   # 应为空
 M4 复测比 M3 的 Life 数字略高（0.62→0.68、2.65→2.97）：同一次连跑两遍差 7%，
 属于本机噪声（IDE 在后台），不是回归——生态四档与 M3 持平或更好。
 生态 2048² 的余量仍然最薄，任何新的每代开销都要重新量。）
+
+2026-12-13 用 g++ 16.2.0 复测：Life 1024² 0.693 ms/代、2048² 3.035 ms/代，
+与表中 M4 数字在同一噪声范围内。M5 没有改引擎管线，生态数字沿用 M4 基线。

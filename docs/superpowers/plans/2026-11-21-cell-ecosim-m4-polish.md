@@ -1,5 +1,8 @@
 # Cell Ecosim — M4 存档、增量统计与打磨 Implementation Plan
 
+> **状态（2026-12-13）：已实施并收口。** 下面的 `- [ ]` 保留为原始执行计划，
+> 不代表未完成；验收见 `docs/m5-checklist.md`。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 把生态状态存成可回读的二进制存档（`cew`），把面板的每 250 ms 全平面拷贝换成引擎侧增量统计，修掉 M3 留下的三处已知问题（回放滑块停靠、`Watermark` 废弃警告、快照钉住无快捷键），并把性能余量重新量一遍。

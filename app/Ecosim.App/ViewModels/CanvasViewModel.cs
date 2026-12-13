@@ -27,6 +27,7 @@ public sealed class CanvasViewModel : ObservableObject
     private RenderLayer _layer = RenderLayer.Species;
     private int _brushRadius = 1;
     private int _species = 1;
+    private bool _showGrid = true;
     private (int X, int Y)? _hoveredCell;
 
     private bool _panning;
@@ -44,11 +45,14 @@ public sealed class CanvasViewModel : ObservableObject
         {
             if (p is RenderLayer layer) Layer = layer;
         });
+        ToggleGridCommand = new RelayCommand(() => ShowGrid = !ShowGrid);
     }
 
     public ICommand SelectToolCommand { get; }
 
     public ICommand SelectLayerCommand { get; }
+
+    public ICommand ToggleGridCommand { get; }
 
     /// <summary>What the canvas is coloured by. Heat layers also make the clock
     /// capture the extra planes.</summary>
@@ -84,6 +88,25 @@ public sealed class CanvasViewModel : ObservableObject
     }
 
     public int ZoomPercent => (int)Math.Round(Viewport.CellSize * 100);
+
+    /// <summary>Grid rules are a vector overlay, not pixels baked into the
+    /// one-pixel-per-cell bitmap. At high zoom that keeps the boundaries sharp
+    /// instead of stretching the bitmap's own edges into blocks.</summary>
+    public bool ShowGrid
+    {
+        get => _showGrid;
+        set
+        {
+            if (!Set(ref _showGrid, value)) return;
+            RaiseDependent(nameof(GridLabel));
+        }
+    }
+
+    public string GridLabel => ShowGrid ? "▦ 网格：开" : "▦ 网格：关";
+
+    public int GridWidth => _world.Width;
+
+    public int GridHeight => _world.Height;
 
     /// <summary>Where the grid is drawn. The view lays the bitmap out from
     /// these four values instead of a render transform, so there is no implicit

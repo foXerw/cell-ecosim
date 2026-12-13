@@ -105,7 +105,7 @@ public partial class MainWindow : Window
     {
         if (_vm is null) return;
         HoverText.Text = $"{_vm.Canvas.HoverText} ｜ 缩放 {_vm.Canvas.ZoomPercent}% ｜ " +
-                         "拖拽绘制 · 中键或右键拖拽平移 · 滚轮缩放";
+                         "拖拽绘制 · 中键或右键拖拽平移 · 滚轮缩放 · G 网格";
     }
 
     private void OnCanvasPointerPressed(object? sender, PointerPressedEventArgs e)
@@ -194,6 +194,9 @@ public partial class MainWindow : Window
                 break;
             case Key.G when ctrl:
                 Execute(_vm.ToggleTopologyCommand);
+                break;
+            case Key.G:
+                Execute(_vm.Canvas.ToggleGridCommand);
                 break;
             case Key.R:
                 Execute(_vm.RandomizeCommand);

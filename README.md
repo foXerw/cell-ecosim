@@ -3,11 +3,12 @@
 C++ 写的细胞自动机引擎（原生 DLL）+ C# Avalonia 写的桌面前端。最初是一个 Python 版生命游戏的重写，
 现在目标是：既能当生命游戏的编辑器/播放器用，也是一个可以调参数、看演化的多物种生态沙盒。
 
-**当前进度：M4 完成（全部里程碑收口）** —— 既能当生命游戏用，也是一个真的多物种生态沙盒：
+**项目状态：已完成（M0–M4 里程碑 + M5 收尾，2026-12-13 结项）** —— 既能当生命游戏用，也是一个真的多物种生态沙盒：
 藻/虫/兽三物种、六阶段管线（摄食→代谢→繁殖→扩散→再生）、能量与年龄驱动种群涨落、
 参数滑杆由引擎描述表自动生成，外加热力叠加层（物种/能量/resource/年龄）、种群曲线、
 能量分布、事件日志与可回放的时间轴，以及版本化 `.cew` 存档（存/读/钉帧回放）。
-原生 102 项 + 托管 143 项测试全绿。
+M5 把图案库补到 8 个经行为测试验收的图案（新增 Gosper 枪、脉冲星、LWSS），
+并加上了高倍率矢量网格线。原生 105 项 + 托管 163 项测试全绿。
 
 ![生命游戏播放中](docs/images/m1-canvas-playing.png)
 
@@ -19,6 +20,10 @@ C++ 写的细胞自动机引擎（原生 DLL）+ C# Avalonia 写的桌面前端�
 
 ![分析面板](docs/images/m3-panel.png)
 ![能量热力](docs/images/m3-energy-layer.png)
+
+高倍率下的矢量网格线（`G` 或工具栏“网格”按钮开关）：
+
+![矢量网格线](docs/images/m5-grid-on.png)
 
 ## 为什么是这个形状
 
@@ -43,8 +48,13 @@ scripts/run.sh      # 打开应用
 scripts/bench.sh    # headless 跑分
 ```
 
-环境要求与构建细节见 `docs/building.md`；架构与边界纪律见 `docs/architecture.md`；
-M1 的实测门槛与缺口见 `docs/m1-checklist.md`。
+## 文档索引
+
+- 设计与全部取舍：`docs/superpowers/specs/2026-11-21-cell-ecosim-design.md`（附录 A 是审阅问答的裁定）
+- 实现计划：`docs/superpowers/plans/2026-11-21-cell-ecosim-m0-m1.md` 等四份
+- 架构与边界：`docs/architecture.md`
+- 构建、工具链与性能基线：`docs/building.md`
+- 里程碑检查单：[M1](docs/m1-checklist.md) · [M2](docs/m2-checklist.md) · [M3](docs/m3-checklist.md) · [M4](docs/m4-checklist.md) · [M5（结项）](docs/m5-checklist.md)
 
 ## 操作
 
@@ -52,6 +62,7 @@ M1 的实测门槛与缺口见 `docs/m1-checklist.md`。
 |---|---|
 | 绘制 / 擦除 / 平移 | 左键拖拽 / 选"擦"后左键 / 中键或右键拖拽（或"平移"工具） |
 | 缩放 | 滚轮（以光标为中心）、＋/－ 按钮、`F` 适应窗口 |
+| 网格线 | 工具栏“网格”按钮或 `G`；缩放 ≥6× 时以矢量层显示 |
 | 播放 / 单步 / 随机 / 清空 | 工具栏或 `Space` / `S` / `R` / `C` |
 | 速度 | 工具栏数字框或 `+` / `-` |
 | 物种 | 侧栏或 `1` `2` `3` |
@@ -62,13 +73,27 @@ M1 的实测门槛与缺口见 `docs/m1-checklist.md`。
 | 回放 | 底部时间轴拖动（会自动暂停），"退出回放"回到实时 |
 | 拓扑切换 | 侧栏按钮或 `Ctrl+G` |
 | 导入 / 导出 RLE | 工具栏或 `Ctrl+O` / `Ctrl+S` |
+| 打开 / 保存 .cew | 工具栏（完整世界状态：物种、能量、resource、参数与代数） |
 
 ## 图案库
 
 `data/patterns/*.rle` 里的每个图案都要**通过行为测试**才能入库：静物必须不动、
-振荡器必须回到原状、飞船必须平移、玛土撒拉必须最终稳定。目前收录
-block / beehive / blinker / glider / r_pentomino；Gosper 枪、脉冲星、LWSS
-的手抄文本没通过验收，等一个可校验来源（见 `docs/m1-checklist.md`）。
+振荡器必须回到原状、飞船必须平移、枪必须按周期发射滑翔机、玛土撒拉必须最终稳定。
+目前收录 block / beehive / blinker / glider / r_pentomino / lwss / pulsar / gosper_gun。
+枪、脉冲星和 LWSS 的 RLE 取自 Golly / LifeWiki 的公开文件，文件头保留了出处；
+M1 手抄文本失败的教训和 M5 的验收记录见 `docs/m5-checklist.md`。
+
+## 结项说明
+
+项目按 M0–M4 的出口条件交付；M5 收尾补齐了图案库、网格线、工具栏与设备像素细节。
+设计文档里提到过、但结项时明确不做的两项：
+
+- **全矢量逐格填充**：当前“native 位图填充 + C# 矢量网格线”已满足高倍率可读性；
+  在 C# 重写热力颜色映射会制造第二套真相，收益不抵成本。
+- **生态预设参数**：M2 出口已由默认参数、7/101/999 三种子和 2000 代共存测试覆盖；
+  预设属于演示便利项，不是功能缺口。
+
+完整记录见 `docs/m5-checklist.md`。
 
 ## 目录
 

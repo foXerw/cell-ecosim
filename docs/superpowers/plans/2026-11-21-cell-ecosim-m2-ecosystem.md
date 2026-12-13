@@ -1,5 +1,8 @@
 # Cell Ecosim — M2 多物种生态 Implementation Plan
 
+> **状态（2026-12-13）：已实施并收口。** 下面的 `- [ ]` 保留为原始执行计划，
+> 不代表未完成；验收见 `docs/m5-checklist.md`。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 把引擎从"生命游戏"升级成"多物种细胞生态"：细胞带能量/年龄/环境养分，六阶段管线（摄食→代谢→繁殖→扩散→再生），参数表驱动 UI 自动生成滑杆；Conway 规则保留为同一引擎的退化模式。

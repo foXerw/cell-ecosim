@@ -1,5 +1,8 @@
 # Cell Ecosim — M3 可视化与分析 Implementation Plan
 
+> **状态（2026-12-13）：已实施并收口。** 下面的 `- [ ]` 保留为原始执行计划，
+> 不代表未完成；验收见 `docs/m5-checklist.md`。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 让生态"看得见、查得到、回得去"：能量/resource/年龄热力叠加层、种群数量-时间折线、能量直方图、native 产生并托管拉取的灭绝/激增事件日志、快照环形缓冲与时间轴 scrubber 回放。

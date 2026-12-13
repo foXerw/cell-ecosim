@@ -5,6 +5,7 @@ native/build/
 # dotnet
 app/**/bin/
 app/**/obj/
+app/**/TestResults/
 *.user
 
 # editor / os

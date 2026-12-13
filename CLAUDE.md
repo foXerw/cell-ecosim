@@ -13,7 +13,7 @@ scripts/test.sh            # ctest + dotnet test，两套都要绿
 scripts/run.sh             # 启动应用
 ```
 
-工具链事实：Windows 11、只有 MinGW g++ 16.1（**没有 MSVC/clang**）、CMake + `C:\msys64\usr\bin\make.exe`、
+工具链事实：Windows 11、只有 MinGW g++ 16.x（当前 16.2.0；**没有 MSVC/clang**）、CMake + `C:\msys64\usr\bin\make.exe`、
 dotnet SDK 8/10、Avalonia 12.1.6、应用目标框架 `net8.0`。CMake generator 由 `scripts/configure.sh` 探测。
 
 ## 分层与边界（最重要的规则）
